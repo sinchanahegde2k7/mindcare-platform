@@ -27,6 +27,11 @@ export default function AuthPage() {
   const navigate = useNavigate();
 
   useEffect(() => {
+    const queryMode = searchParams.get("mode");
+    if (queryMode) setMode(queryMode);
+  }, [searchParams]);
+
+  useEffect(() => {
     if (isAuthenticated && mode !== "reset") {
       navigate("/dashboard");
     }

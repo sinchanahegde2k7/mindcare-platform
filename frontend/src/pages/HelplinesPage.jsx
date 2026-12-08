@@ -135,7 +135,11 @@ export default function HelplinesPage() {
       navigate("/auth");
       return;
     }
-    await toggleFavorite("helpline", id);
+    try {
+      await toggleFavorite("helpline", id);
+    } catch {
+      // Silent fallback if backend request fails
+    }
   };
 
   const cleanTel = (num) => num.replace(/[^+\d]/g, "");

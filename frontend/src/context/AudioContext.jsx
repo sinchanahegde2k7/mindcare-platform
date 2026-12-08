@@ -96,8 +96,15 @@ export function AudioProvider({ children }) {
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
+      audioRef.current.removeAttribute("src");
+      audioRef.current.load();
     }
+    setCurrentTrack(null);
     setIsPlaying(false);
+    setCurrentTime(0);
+    setDuration(0);
+    setSleepMinutes(0);
+    setSleepRemainingSec(0);
   }, []);
 
   const seekTo = useCallback((seconds) => {
@@ -108,16 +115,24 @@ export function AudioProvider({ children }) {
   }, []);
 
   const playNext = useCallback(() => {
-    if (!tracks.length || !currentTrack) return;
+    if (!tracks.length) return;
+    if (!currentTrack) {
+      playTrack(tracks[0]);
+      return;
+    }
     const idx = tracks.findIndex((t) => t.id === currentTrack.id);
-    const next = tracks[(idx + 1) % tracks.length];
+    const next = idx === -1 ? tracks[0] : tracks[(idx + 1) % tracks.length];
     playTrack(next);
   }, [tracks, currentTrack, playTrack]);
 
   const playPrevious = useCallback(() => {
-    if (!tracks.length || !currentTrack) return;
+    if (!tracks.length) return;
+    if (!currentTrack) {
+      playTrack(tracks[0]);
+      return;
+    }
     const idx = tracks.findIndex((t) => t.id === currentTrack.id);
-    const prev = tracks[(idx - 1 + tracks.length) % tracks.length];
+    const prev = idx === -1 ? tracks[0] : tracks[(idx - 1 + tracks.length) % tracks.length];
     playTrack(prev);
   }, [tracks, currentTrack, playTrack]);
 

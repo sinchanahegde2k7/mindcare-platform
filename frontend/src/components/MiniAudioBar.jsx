@@ -1,12 +1,13 @@
 import { Music2, Pause, Play, SkipForward, X } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useAudio } from "../context/AudioContext";
 
 export default function MiniAudioBar() {
-  const { currentTrack, isPlaying, togglePlayPause, playNext, stopAudio, sleepRemainingSec } =
+  const { pathname } = useLocation();
+  const { tracks, currentTrack, isPlaying, togglePlayPause, playNext, stopAudio, sleepRemainingSec } =
     useAudio();
 
-  if (!currentTrack) return null;
+  if (!currentTrack || pathname === "/music") return null;
 
   const formatTimer = (sec) => {
     const m = Math.floor(sec / 60);
@@ -39,17 +40,22 @@ export default function MiniAudioBar() {
           >
             {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
           </button>
+          {tracks.length > 1 && (
+            <button
+              type="button"
+              onClick={playNext}
+              aria-label="Next track"
+              className="rounded-xl p-1.5 text-slate-500 hover:bg-slate-100"
+            >
+              <SkipForward className="h-4 w-4" />
+            </button>
+          )}
           <button
             type="button"
-            onClick={playNext}
-            aria-label="Next track"
-            className="rounded-xl p-1.5 text-slate-500 hover:bg-slate-100"
-          >
-            <SkipForward className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={stopAudio}
+            onClick={(e) => {
+              e.stopPropagation();
+              stopAudio();
+            }}
             aria-label="Close mini player"
             className="rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
           >

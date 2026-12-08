@@ -26,6 +26,89 @@ const MUSIC_CATEGORIES = [
   "Stress-Relief Music",
 ];
 
+const FALLBACK_TRACKS = [
+  {
+    id: "fallback-peaceful",
+    title: "Morning Mist Over Hills",
+    artist: "MINDCARE Soundscape Studio",
+    category: "Peaceful Instrumental",
+    duration_seconds: 24,
+    audio_url: "/audio/peaceful-instrumental.wav",
+    description: "Warm layered harmonic pads and soft chime overtones designed for quiet reflection.",
+    license_info: "CC0 / Original Royalty-Free MINDCARE Studio Audio",
+  },
+  {
+    id: "fallback-piano",
+    title: "Moonlit Keys in C Major",
+    artist: "MINDCARE Soundscape Studio",
+    category: "Relaxing Piano",
+    duration_seconds: 24,
+    audio_url: "/audio/relaxing-piano.wav",
+    description: "Gentle felt-piano chord arpeggios at a slow 60 BPM tempo to invite calm.",
+    license_info: "CC0 / Original Royalty-Free MINDCARE Studio Audio",
+  },
+  {
+    id: "fallback-nature",
+    title: "Quiet Forest Breeze",
+    artist: "MINDCARE Soundscape Studio",
+    category: "Nature Sounds",
+    duration_seconds: 24,
+    audio_url: "/audio/nature-sounds.wav",
+    description: "Soft wind rustling through foliage paired with distant airy harmonic warmth.",
+    license_info: "CC0 / Original Royalty-Free MINDCARE Studio Audio",
+  },
+  {
+    id: "fallback-rain",
+    title: "Monsoon Window Rain",
+    artist: "MINDCARE Soundscape Studio",
+    category: "Rain Sounds",
+    duration_seconds: 24,
+    audio_url: "/audio/rain-sounds.wav",
+    description: "Steady filtered pink-noise rainfall that masks distracting background noise.",
+    license_info: "CC0 / Original Royalty-Free MINDCARE Studio Audio",
+  },
+  {
+    id: "fallback-ocean",
+    title: "Calm Shoreline Swells",
+    artist: "MINDCARE Soundscape Studio",
+    category: "Ocean Waves",
+    duration_seconds: 24,
+    audio_url: "/audio/ocean-waves.wav",
+    description: "Rhythmic rolling ocean surf rising and receding smoothly every 6 seconds.",
+    license_info: "CC0 / Original Royalty-Free MINDCARE Studio Audio",
+  },
+  {
+    id: "fallback-meditation",
+    title: "Stillness Within (432 Hz Resonance)",
+    artist: "MINDCARE Soundscape Studio",
+    category: "Meditation Music",
+    duration_seconds: 24,
+    audio_url: "/audio/meditation-music.wav",
+    description: "Resonant singing-bowl shimmer and warm harmonic drone for mindful breathing.",
+    license_info: "CC0 / Original Royalty-Free MINDCARE Studio Audio",
+  },
+  {
+    id: "fallback-sleep",
+    title: "Starlight Drift Lullaby",
+    artist: "MINDCARE Soundscape Studio",
+    category: "Sleep Music",
+    duration_seconds: 24,
+    audio_url: "/audio/sleep-music.wav",
+    description: "Ultra-soft low-pass warm tones crafted to ease the mind before sleep.",
+    license_info: "CC0 / Original Royalty-Free MINDCARE Studio Audio",
+  },
+  {
+    id: "fallback-stress",
+    title: "Gentle Horizon Reset",
+    artist: "MINDCARE Soundscape Studio",
+    category: "Stress-Relief Music",
+    duration_seconds: 24,
+    audio_url: "/audio/stress-relief.wav",
+    description: "Balanced acoustic-style plucked tones and soothing chords to unwind after a demanding day.",
+    license_info: "CC0 / Original Royalty-Free MINDCARE Studio Audio",
+  },
+];
+
 const SLEEP_OPTIONS = [0, 5, 10, 15, 30, 60];
 
 export default function MusicPage() {
@@ -66,11 +149,14 @@ export default function MusicPage() {
     api
       .get("/music")
       .then((res) => {
-        const list = res.tracks || [];
+        const list = res.tracks?.length ? res.tracks : FALLBACK_TRACKS;
         setTracks(list);
         setGlobalTracks(list);
       })
-      .catch(() => setTracks([]))
+      .catch(() => {
+        setTracks(FALLBACK_TRACKS);
+        setGlobalTracks(FALLBACK_TRACKS);
+      })
       .finally(() => setLoading(false));
   }, [setGlobalTracks]);
 

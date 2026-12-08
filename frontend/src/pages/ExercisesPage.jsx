@@ -171,7 +171,7 @@ function playSoftChime() {
 
 export default function ExercisesPage() {
   const { isAuthenticated } = useAuth();
-  const { playTrack, stopAudio, isPlaying } = useAudio();
+  const { currentTrack, playTrack, stopAudio, isPlaying } = useAudio();
 
   const [selectedId, setSelectedId] = useState(EXERCISES[0].id);
   const selectedExercise = useMemo(
@@ -184,10 +184,11 @@ export default function ExercisesPage() {
   const [phaseIndex, setPhaseIndex] = useState(0);
   const [phaseElapsed, setPhaseElapsed] = useState(0);
   const [chimeEnabled, setChimeEnabled] = useState(true);
-  const [ambientEnabled, setAmbientEnabled] = useState(false);
   const [sessions, setSessions] = useState([]);
   const [completedBanner, setCompletedBanner] = useState("");
   const loggedThisRunRef = useRef(false);
+
+  const isAmbientPlaying = currentTrack?.id === "exercise-ambient" && isPlaying;
 
   // Load progress from backend or localStorage
   useEffect(() => {
@@ -249,14 +250,7 @@ export default function ExercisesPage() {
     if (!isRunning) return;
 
     const timer = setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          setIsRunning(false);
-          recordCompletion(selectedExercise);
-          return 0;
-        }
-        return prev - 1;
-      });
+      setSecondsLeft((prev) => Math.max(0, prev - 1));
 
       setPhaseElapsed((prevElapsed) => {
         const currentPhase = selectedExercise.cycle[phaseIndex];
@@ -273,10 +267,16 @@ export default function ExercisesPage() {
     return () => clearInterval(timer);
   }, [isRunning, phaseIndex, selectedExercise, chimeEnabled]);
 
+  useEffect(() => {
+    if (isRunning && secondsLeft === 0) {
+      setIsRunning(false);
+      recordCompletion(selectedExercise);
+    }
+  }, [isRunning, secondsLeft, selectedExercise]);
+
   const handleToggleAmbient = () => {
-    if (ambientEnabled) {
+    if (isAmbientPlaying) {
       stopAudio();
-      setAmbientEnabled(false);
     } else {
       playTrack({
         id: "exercise-ambient",
@@ -284,7 +284,6 @@ export default function ExercisesPage() {
         category: "Meditation Music",
         audio_url: "/audio/meditation-music.wav",
       });
-      setAmbientEnabled(true);
     }
   };
 
@@ -448,12 +447,12 @@ export default function ExercisesPage() {
               type="button"
               onClick={handleToggleAmbient}
               className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition ${
-                ambientEnabled && isPlaying
+                isAmbientPlaying
                   ? "border-pastelgreen-300 bg-pastelgreen-50 text-pastelgreen-700"
                   : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
               }`}
             >
-              {ambientEnabled && isPlaying ? (
+              {isAmbientPlaying ? (
                 <>
                   <Volume2 className="h-4 w-4" />
                   Sound On
