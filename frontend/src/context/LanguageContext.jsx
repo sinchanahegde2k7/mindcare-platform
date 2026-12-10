@@ -12,6 +12,7 @@ export const TRANSLATIONS = {
       awareness: "Awareness",
       music: "Music",
       mood: "Mood Tracker",
+      selfCheck: "Self-Check",
       crisisHelp: "Crisis Help: 14416",
       signIn: "Sign In",
       dashboard: "Dashboard",
@@ -34,6 +35,7 @@ export const TRANSLATIONS = {
         "Welcome to a calm, judgment-free space built to help you understand emotional well-being, practice everyday stress-relief exercises, listen to soothing soundscapes, reflect privately on your mood, and connect with verified Indian support helplines.",
       ctaExercises: "Start Breathing Exercise",
       ctaHelplines: "Find Verified Helplines",
+      ctaSelfCheck: "Take 2-Min Self-Check",
       checkInTitle: "Gentle Daily Check-In",
       checkInSub: "Accessible, private & non-diagnostic",
       stat1Title: "8 Guided Exercises",
@@ -222,6 +224,21 @@ export const TRANSLATIONS = {
         Angry: "Angry",
       },
     },
+    selfCheck: {
+      badge: "Rule-Based Self-Analysis • Zero AI • Private",
+      title: "2-Minute Emotional Well-Being Self-Check",
+      subtitle:
+        "Answer 12 simple everyday questions about your sleep, mood, focus, and stress. Based on your rule-based score, we suggest helpful exercises, music, or guides inside MINDCARE.",
+      disclaimer:
+        "Educational & Self-Reflection Only: This check-in uses simple transparent score rules—not AI and not a medical test. It does not diagnose any mental health condition.",
+      suggestionsTitle: "Recommended Activities for You on MINDCARE",
+      suggestionsSub: "Selected automatically from your check-in sub-scores using simple wellness rules.",
+      retake: "Retake Self-Check",
+      back: "Back",
+      next: "Next Section",
+      seeResults: "See My Suggestions",
+      privacyNote: "Your answers stay private on your device and are never shared or used for diagnosis.",
+    },
     footer: {
       tagline: "Your Mind Matters. Your Feelings Matter.",
       about:
@@ -242,6 +259,7 @@ export const TRANSLATIONS = {
       awareness: "ಅರಿವು",
       music: "ಸಂಗೀತ",
       mood: "ಮನಸ್ಥಿತಿ ಟ್ರ್ಯಾಕರ್",
+      selfCheck: "ಸ್ವಯಂ-ಪರಿಶೀಲನೆ",
       crisisHelp: "ತುರ್ತು ಸಹಾಯ: 14416",
       signIn: "ಲಾಗಿನ್",
       dashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
@@ -264,6 +282,7 @@ export const TRANSLATIONS = {
         "ಭಾವನಾತ್ಮಕ ಯೋಗಕ್ಷೇಮವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು, ದೈನಂದಿನ ಒತ್ತಡ ನಿವಾರಣಾ ವ್ಯಾಯಾಮಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಲು, ಶಾಂತಗೊಳಿಸುವ ಸಂಗೀತವನ್ನು ಕೇಳಲು, ನಿಮ್ಮ ಮನಸ್ಥಿತಿಯನ್ನು ಖಾಸಗಿಯಾಗಿ ದಾಖಲಿಸಲು ಮತ್ತು ಅಧಿಕೃತ ಭಾರತೀಯ ಸಹಾಯವಾಣಿಗಳನ್ನು ಸಂಪರ್ಕಿಸಲು ರೂಪಿಸಲಾದ ಶಾಂತ ವೇದಿಕೆಗೆ ಸ್ವಾಗತ.",
       ctaExercises: "ಉಸಿರಾಟದ ವ್ಯಾಯಾಮ ಪ್ರಾರಂಭಿಸಿ",
       ctaHelplines: "ಪರಿಶೀಲಿಸಿದ ಸಹಾಯವಾಣಿ ಹುಡುಕಿ",
+      ctaSelfCheck: "2-ನಿಮಿಷ ಸ್ವಯಂ-ಪರಿಶೀಲನೆ",
       checkInTitle: "ದೈನಂದಿನ ಸೌಮ್ಯ ಪರಿಶೀಲನೆ",
       checkInSub: "ಸುಲಭ, ಖಾಸಗಿ ಮತ್ತು ರೋಗನಿರ್ಣಯ ರಹಿತ",
       stat1Title: "8 ಮಾರ್ಗದರ್ಶಿತ ವ್ಯಾಯಾಮಗಳು",
@@ -496,6 +515,21 @@ export const TRANSLATIONS = {
         Lonely: "ಒಂಟಿತನ",
         Angry: "ಕೋಪ",
       },
+    },
+    selfCheck: {
+      badge: "ನಿಯಮ-ಆಧಾರಿತ ಸ್ವಯಂ-ವಿಶ್ಲೇಷಣೆ • AI ರಹಿತ • ಖಾಸಗಿ",
+      title: "2-ನಿಮಿಷದ ಭಾವನಾತ್ಮಕ ಯೋಗಕ್ಷೇಮ ಸ್ವಯಂ-ಪರಿಶೀಲನೆ",
+      subtitle:
+        "ನಿಮ್ಮ ನಿದ್ರೆ, ಮನಸ್ಥಿತಿ, ಗಮನ ಮತ್ತು ಒತ್ತಡದ ಕುರಿತು 12 ಸರಳ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ. ನಿಮ್ಮ ಅಂಕದ ಆಧಾರದ ಮೇಲೆ MINDCARE ನಲ್ಲಿ ಸೂಕ್ತ ವ್ಯಾಯಾಮ, ಸಂಗೀತ ಅಥವಾ ಮಾರ್ಗದರ್ಶಿಯನ್ನು ಸೂಚಿಸಲಾಗುತ್ತದೆ.",
+      disclaimer:
+        "ಶೈಕ್ಷಣಿಕ ಮತ್ತು ಸ್ವಯಂ-ಚಿಂತನೆಗಾಗಿ ಮಾತ್ರ: ಇದು ಸರಳ ಅಂಕ ನಿಯಮಗಳನ್ನು ಬಳಸುತ್ತದೆ—AI ಅಲ್ಲ ಮತ್ತು ವೈದ್ಯಕೀಯ ಪರೀಕ್ಷೆಯಲ್ಲ. ಯಾವುದೇ ರೋಗನಿರ್ಣಯ ಮಾಡುವುದಿಲ್ಲ.",
+      suggestionsTitle: "MINDCARE ನಲ್ಲಿ ನಿಮಗಾಗಿ ಸೂಚಿಸಲಾದ ಚಟುವಟಿಕೆಗಳು",
+      suggestionsSub: "ನಿಮ್ಮ ಉತ್ತರಗಳ ಅಂಕಗಳಿಂದ ಸರಳ ನಿಯಮಗಳ ಮೂಲಕ ಆಯ್ಕೆ ಮಾಡಲಾಗಿದೆ.",
+      retake: "ಮತ್ತೊಮ್ಮೆ ಪರಿಶೀಲಿಸಿ",
+      back: "ಹಿಂದೆ",
+      next: "ಮುಂದಿನ ಭಾಗ",
+      seeResults: "ನನ್ನ ಸಲಹೆಗಳನ್ನು ನೋಡಿ",
+      privacyNote: "ನಿಮ್ಮ ಉತ್ತರಗಳು ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಖಾಸಗಿಯಾಗಿರುತ್ತವೆ ಮತ್ತು ಯಾರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಲಾಗುವುದಿಲ್ಲ.",
     },
     footer: {
       tagline: "ನಿಮ್ಮ ಮನಸ್ಸು ಮುಖ್ಯ. ನಿಮ್ಮ ಭಾವನೆಗಳು ಮುಖ್ಯ.",

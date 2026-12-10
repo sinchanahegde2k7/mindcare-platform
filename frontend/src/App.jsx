@@ -17,6 +17,7 @@ import MoodTrackerPage from "./pages/MoodTrackerPage";
 import AuthPage from "./pages/AuthPage";
 import DashboardPage from "./pages/DashboardPage";
 import AdminDashboardPage from "./pages/AdminDashboardPage";
+import SelfCheckPage from "./pages/SelfCheckPage";
 
 export default function App() {
   const [emergencyOpen, setEmergencyOpen] = useState(false);
@@ -36,6 +37,7 @@ export default function App() {
                   <Route path="/awareness" element={<AwarenessPage />} />
                   <Route path="/music" element={<MusicPage />} />
                   <Route path="/mood-tracker" element={<MoodTrackerPage />} />
+                  <Route path="/self-check" element={<SelfCheckPage />} />
                   <Route path="/auth" element={<AuthPage />} />
                   <Route
                     path="/dashboard"

@@ -28,6 +28,7 @@ export default function Navbar({ onOpenEmergency }) {
     { to: "/awareness", label: t.nav.awareness },
     { to: "/music", label: t.nav.music },
     { to: "/mood-tracker", label: t.nav.mood },
+    { to: "/self-check", label: t.nav.selfCheck },
   ];
 
   const handleLogout = async () => {

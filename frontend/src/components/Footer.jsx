@@ -29,6 +29,7 @@ export default function Footer() {
               <Link to="/awareness" className="hover:text-lavender-700">{t.nav.awareness}</Link>
               <Link to="/music" className="hover:text-lavender-700">{t.nav.music}</Link>
               <Link to="/mood-tracker" className="hover:text-lavender-700">{t.nav.mood}</Link>
+              <Link to="/self-check" className="hover:text-lavender-700">{t.nav.selfCheck}</Link>
               <Link to="/auth" className="hover:text-lavender-700">{t.nav.signIn}</Link>
             </div>
           </div>

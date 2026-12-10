@@ -78,9 +78,12 @@ export default function HomePage() {
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Link to="/exercises" className="btn-primary">
-                  {t.home.ctaExercises}
+                <Link to="/self-check" className="btn-primary">
+                  {t.home.ctaSelfCheck}
                   <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link to="/exercises" className="btn-secondary">
+                  {t.home.ctaExercises}
                 </Link>
                 <Link to="/helplines" className="btn-secondary">
                   <PhoneCall className="h-4 w-4 text-calmblue-700" />
