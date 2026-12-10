@@ -12,6 +12,7 @@ import {
 import { api } from "../lib/api";
 import { useAuth } from "../context/AuthContext";
 import { useAudio } from "../context/AudioContext";
+import { useLanguage } from "../context/LanguageContext";
 
 const EXERCISES = [
   {
@@ -172,6 +173,7 @@ function playSoftChime() {
 export default function ExercisesPage() {
   const { isAuthenticated } = useAuth();
   const { currentTrack, playTrack, stopAudio, isPlaying } = useAudio();
+  const { t } = useLanguage();
 
   const [selectedId, setSelectedId] = useState(EXERCISES[0].id);
   const selectedExercise = useMemo(
@@ -322,25 +324,24 @@ export default function ExercisesPage() {
         <div>
           <div className="inline-flex items-center gap-2 rounded-full bg-lavender-100 px-3 py-1 text-xs font-semibold text-lavender-700">
             <Wind className="h-3.5 w-3.5" />
-            <span>Interactive Relaxation Studio</span>
+            <span>{t.exercises.badge}</span>
           </div>
           <h1 className="mt-2 text-3xl font-extrabold text-slate-900">
-            Mental Wellness Exercises
+            {t.exercises.title}
           </h1>
           <p className="mt-1 max-w-2xl text-sm text-slate-600">
-            Choose a breathing, mindfulness, or sleep relaxation session. Follow the visual circle,
-            step-by-step guidance, and optional calming audio.
+            {t.exercises.subtitle}
           </p>
         </div>
 
         <div className="glass-card flex items-center gap-4 px-4 py-3 text-xs">
           <div>
-            <p className="text-slate-500">Sessions Completed</p>
+            <p className="text-slate-500">{t.exercises.sessionsCompleted}</p>
             <p className="text-lg font-extrabold text-lavender-700">{sessions.length}</p>
           </div>
           <div className="h-8 w-px bg-slate-200" />
           <div>
-            <p className="text-slate-500">Mindful Minutes</p>
+            <p className="text-slate-500">{t.exercises.mindfulMinutes}</p>
             <p className="text-lg font-extrabold text-pastelgreen-700">{totalMinutes} min</p>
           </div>
         </div>
@@ -395,13 +396,15 @@ export default function ExercisesPage() {
               }}
             >
               <span className="text-xs font-semibold uppercase tracking-wider opacity-90">
-                {isRunning ? currentPhase.label : "Ready"}
+                {isRunning
+                  ? t.exercises.phaseMap[currentPhase.label] || currentPhase.label
+                  : t.exercises.ready}
               </span>
               <span className="mt-1 text-3xl font-extrabold">
                 {isRunning ? `${phaseRemaining}s` : formatTime(secondsLeft)}
               </span>
               <span className="mt-1 text-[11px] opacity-85">
-                {isRunning ? `Session ${formatTime(secondsLeft)}` : "Press Start"}
+                {isRunning ? `Session ${formatTime(secondsLeft)}` : t.exercises.pressStart}
               </span>
             </div>
           </div>
@@ -426,21 +429,21 @@ export default function ExercisesPage() {
               {isRunning ? (
                 <>
                   <Pause className="h-4 w-4" />
-                  Pause
+                  {t.exercises.pause}
                 </>
               ) : (
                 <>
                   <Play className="h-4 w-4" />
                   {secondsLeft < selectedExercise.durationSeconds && secondsLeft > 0
-                    ? "Resume"
-                    : "Start"}
+                    ? t.exercises.resume
+                    : t.exercises.start}
                 </>
               )}
             </button>
 
             <button type="button" onClick={handleReset} className="btn-secondary">
               <RotateCcw className="h-4 w-4" />
-              Reset
+              {t.exercises.reset}
             </button>
 
             <button
@@ -455,12 +458,12 @@ export default function ExercisesPage() {
               {isAmbientPlaying ? (
                 <>
                   <Volume2 className="h-4 w-4" />
-                  Sound On
+                  {t.exercises.soundOn}
                 </>
               ) : (
                 <>
                   <VolumeX className="h-4 w-4" />
-                  Relaxation Sound
+                  {t.exercises.soundOff}
                 </>
               )}
             </button>
@@ -472,7 +475,7 @@ export default function ExercisesPage() {
                 onChange={(e) => setChimeEnabled(e.target.checked)}
                 className="rounded text-lavender-600 focus:ring-lavender-500"
               />
-              Phase Chime
+              {t.exercises.phaseChime}
             </label>
           </div>
         </div>
@@ -482,7 +485,7 @@ export default function ExercisesPage() {
           <div className="glass-card p-6">
             <h3 className="flex items-center gap-2 text-base font-bold text-slate-900">
               <Sparkles className="h-4 w-4 text-lavender-600" />
-              Step-by-Step Guidance
+              {t.exercises.stepsTitle}
             </h3>
             <ol className="mt-4 space-y-3">
               {selectedExercise.steps.map((step, idx) => {

@@ -1,7 +1,10 @@
 import { AlertTriangle, PhoneCall, ShieldAlert } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function EmergencyBanner({ compact = false }) {
+  const { t } = useLanguage();
+
   return (
     <section
       aria-label="Emergency Mental Health Support"
@@ -13,14 +16,13 @@ export default function EmergencyBanner({ compact = false }) {
         <div className="space-y-1.5">
           <div className="inline-flex items-center gap-2 rounded-full bg-rose-100 px-3 py-1 text-xs font-semibold text-rose-800">
             <ShieldAlert className="h-3.5 w-3.5" />
-            <span>Immediate Emergency & Crisis Support (India)</span>
+            <span>{t.emergency.badge}</span>
           </div>
           <h3 className="text-base font-bold text-slate-900 sm:text-lg">
-            If you or someone you know is in immediate danger or thinking of self-harm
+            {t.emergency.title}
           </h3>
           <p className="max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-sm">
-            Please reach out immediately to emergency services or trained human counsellors.
-            MINDCARE does not use automated AI for crisis intervention and never replaces medical care.
+            {t.emergency.desc}
           </p>
         </div>
 
@@ -30,20 +32,20 @@ export default function EmergencyBanner({ compact = false }) {
             className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-700"
           >
             <PhoneCall className="h-4 w-4" />
-            <span>Tele-MANAS: 14416</span>
+            <span>{t.emergency.telemanas}</span>
           </a>
           <a
             href="tel:112"
             className="inline-flex items-center gap-2 rounded-xl border border-rose-300 bg-white px-4 py-2.5 text-sm font-semibold text-rose-700 transition hover:bg-rose-50"
           >
             <AlertTriangle className="h-4 w-4" />
-            <span>Emergency: 112</span>
+            <span>{t.emergency.emergency112}</span>
           </a>
           <Link
             to="/helplines"
             className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
           >
-            All Verified Helplines
+            {t.emergency.allHelplines}
           </Link>
         </div>
       </div>

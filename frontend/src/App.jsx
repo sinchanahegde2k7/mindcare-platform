@@ -2,6 +2,7 @@ import { useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import { AudioProvider } from "./context/AudioContext";
+import { LanguageProvider } from "./context/LanguageContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import EmergencyModal from "./components/EmergencyModal";
@@ -22,47 +23,49 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <AudioProvider>
-          <div className="flex min-h-screen flex-col">
-            <Navbar onOpenEmergency={() => setEmergencyOpen(true)} />
-            <main className="flex-1">
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/exercises" element={<ExercisesPage />} />
-                <Route path="/helplines" element={<HelplinesPage />} />
-                <Route path="/awareness" element={<AwarenessPage />} />
-                <Route path="/music" element={<MusicPage />} />
-                <Route path="/mood-tracker" element={<MoodTrackerPage />} />
-                <Route path="/auth" element={<AuthPage />} />
-                <Route
-                  path="/dashboard"
-                  element={
-                    <ProtectedRoute>
-                      <DashboardPage />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/admin"
-                  element={
-                    <ProtectedRoute requireAdminRole>
-                      <AdminDashboardPage />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route path="*" element={<HomePage />} />
-              </Routes>
-            </main>
-            <Footer />
-            <MiniAudioBar />
-            <EmergencyModal
-              isOpen={emergencyOpen}
-              onClose={() => setEmergencyOpen(false)}
-            />
-          </div>
-        </AudioProvider>
-      </AuthProvider>
+      <LanguageProvider>
+        <AuthProvider>
+          <AudioProvider>
+            <div className="flex min-h-screen flex-col">
+              <Navbar onOpenEmergency={() => setEmergencyOpen(true)} />
+              <main className="flex-1">
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/exercises" element={<ExercisesPage />} />
+                  <Route path="/helplines" element={<HelplinesPage />} />
+                  <Route path="/awareness" element={<AwarenessPage />} />
+                  <Route path="/music" element={<MusicPage />} />
+                  <Route path="/mood-tracker" element={<MoodTrackerPage />} />
+                  <Route path="/auth" element={<AuthPage />} />
+                  <Route
+                    path="/dashboard"
+                    element={
+                      <ProtectedRoute>
+                        <DashboardPage />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/admin"
+                    element={
+                      <ProtectedRoute requireAdminRole>
+                        <AdminDashboardPage />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route path="*" element={<HomePage />} />
+                </Routes>
+              </main>
+              <Footer />
+              <MiniAudioBar />
+              <EmergencyModal
+                isOpen={emergencyOpen}
+                onClose={() => setEmergencyOpen(false)}
+              />
+            </div>
+          </AudioProvider>
+        </AuthProvider>
+      </LanguageProvider>
     </BrowserRouter>
   );
 }

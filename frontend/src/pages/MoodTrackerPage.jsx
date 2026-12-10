@@ -6,6 +6,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Label,
   Line,
   LineChart,
   ResponsiveContainer,
@@ -24,6 +25,7 @@ import {
 } from "lucide-react";
 import { api } from "../lib/api";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 import EmergencyBanner from "../components/EmergencyBanner";
 
 const MOODS = [
@@ -39,6 +41,7 @@ const MOODS = [
 
 export default function MoodTrackerPage() {
   const { isAuthenticated } = useAuth();
+  const { t } = useLanguage();
 
   const [selectedMood, setSelectedMood] = useState("Relaxed");
   const [intensity, setIntensity] = useState(3);
@@ -145,14 +148,13 @@ export default function MoodTrackerPage() {
         <div>
           <div className="inline-flex items-center gap-2 rounded-full bg-calmblue-100 px-3 py-1 text-xs font-semibold text-calmblue-700">
             <Lock className="h-3.5 w-3.5" />
-            <span>Private & Encrypted-at-Rest Personal Journal</span>
+            <span>{t.mood.badge}</span>
           </div>
           <h1 className="mt-2 text-3xl font-extrabold text-slate-900">
-            Daily Mood Tracker & Journal
+            {t.mood.title}
           </h1>
           <p className="mt-1 max-w-2xl text-sm text-slate-600">
-            Check in with how you feel today, record private thoughts, and observe your weekly and
-            monthly emotional patterns. Mood charts are reflective tools—never a diagnosis.
+            {t.mood.subtitle}
           </p>
         </div>
 
@@ -161,7 +163,7 @@ export default function MoodTrackerPage() {
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-lavender-700">
               <Sparkles className="h-3.5 w-3.5" />
-              Daily Positive Affirmation
+              {t.mood.affirmationTitle}
             </span>
             <button
               type="button"
@@ -200,7 +202,7 @@ export default function MoodTrackerPage() {
           <div className="flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
               <SmilePlus className="h-5 w-5 text-lavender-600" />
-              How are you feeling?
+              {t.mood.howFeeling}
             </h2>
             <div className="flex items-center gap-1.5 text-xs text-slate-500">
               <Calendar className="h-3.5 w-3.5" />
@@ -228,7 +230,7 @@ export default function MoodTrackerPage() {
                   }`}
                 >
                   <span className="text-lg">{m.emoji}</span>
-                  <span>{m.name}</span>
+                  <span>{t.mood.moodNames[m.name] || m.name}</span>
                 </button>
               );
             })}
@@ -236,7 +238,7 @@ export default function MoodTrackerPage() {
 
           <div>
             <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
-              <span>Emotional Intensity</span>
+              <span>{t.mood.intensity}</span>
               <span className="rounded-full bg-lavender-100 px-2.5 py-0.5 text-lavender-700">
                 {intensity} / 5
               </span>
@@ -253,26 +255,26 @@ export default function MoodTrackerPage() {
 
           <div>
             <label className="block text-xs font-semibold text-slate-700">
-              Personal Thoughts (Private Journal)
+              {t.mood.journalLabel}
             </label>
             <textarea
               rows={3}
               value={journalText}
               onChange={(e) => setJournalText(e.target.value)}
-              placeholder="Write freely about what is on your mind today..."
+              placeholder={t.mood.journalPlaceholder}
               className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-800 focus:border-lavender-400 focus:outline-none focus:ring-2 focus:ring-lavender-100"
             />
           </div>
 
           <div>
             <label className="block text-xs font-semibold text-slate-700">
-              Personal Reflection (One small gentle step or gratitude)
+              {t.mood.reflectionLabel}
             </label>
             <input
               type="text"
               value={reflection}
               onChange={(e) => setReflection(e.target.value)}
-              placeholder="e.g., Took a 10-minute walk or talked to a friend"
+              placeholder={t.mood.reflectionPlaceholder}
               className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-lavender-400 focus:outline-none focus:ring-2 focus:ring-lavender-100"
             />
           </div>
@@ -289,12 +291,12 @@ export default function MoodTrackerPage() {
           )}
 
           <button type="submit" disabled={saving} className="btn-primary w-full">
-            {saving ? "Saving Privately..." : "Save Private Check-In"}
+            {saving ? t.mood.savingBtn : t.mood.saveBtn}
           </button>
 
           <p className="flex items-center gap-1.5 text-[11px] text-slate-500">
             <ShieldCheck className="h-3.5 w-3.5 text-pastelgreen-700" />
-            <span>Mood logs are never used to diagnose medical conditions.</span>
+            <span>{t.mood.nonDiagnosticNote}</span>
           </p>
         </form>
 
@@ -303,9 +305,9 @@ export default function MoodTrackerPage() {
           <div className="glass-card p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">Mood Insights & Charts</h2>
+                <h2 className="text-lg font-bold text-slate-900">{t.mood.chartsTitle}</h2>
                 <p className="text-xs text-slate-500">
-                  Visualized from your private entries (1 = Heavy/Low, 5 = Calm/Positive)
+                  {t.mood.chartsSub}
                 </p>
               </div>
               <div className="flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
@@ -316,7 +318,7 @@ export default function MoodTrackerPage() {
                     chartTab === "weekly" ? "bg-white text-lavender-700 shadow-sm" : "text-slate-600"
                   }`}
                 >
-                  Weekly
+                  {t.mood.weekly}
                 </button>
                 <button
                   type="button"
@@ -325,7 +327,7 @@ export default function MoodTrackerPage() {
                     chartTab === "monthly" ? "bg-white text-lavender-700 shadow-sm" : "text-slate-600"
                   }`}
                 >
-                  Monthly
+                  {t.mood.monthly}
                 </button>
                 <button
                   type="button"
@@ -336,7 +338,7 @@ export default function MoodTrackerPage() {
                       : "text-slate-600"
                   }`}
                 >
-                  Breakdown
+                  {t.mood.breakdown}
                 </button>
               </div>
             </div>
@@ -344,26 +346,28 @@ export default function MoodTrackerPage() {
             {/* Summary KPIs */}
             <div className="mt-4 grid grid-cols-3 gap-3 text-center">
               <div className="rounded-xl bg-lavender-50/80 p-3">
-                <p className="text-[11px] text-slate-500">Total Entries</p>
+                <p className="text-[11px] text-slate-500">{t.mood.totalEntries}</p>
                 <p className="text-lg font-extrabold text-lavender-700">
                   {analytics?.total_entries || 0}
                 </p>
               </div>
               <div className="rounded-xl bg-calmblue-50/80 p-3">
-                <p className="text-[11px] text-slate-500">Top Mood</p>
+                <p className="text-[11px] text-slate-500">{t.mood.topMood}</p>
                 <p className="text-lg font-extrabold text-calmblue-700">
-                  {analytics?.most_frequent_mood || "—"}
+                  {analytics?.most_frequent_mood
+                    ? t.mood.moodNames[analytics.most_frequent_mood] || analytics.most_frequent_mood
+                    : "—"}
                 </p>
               </div>
               <div className="rounded-xl bg-pastelgreen-50/80 p-3">
-                <p className="text-[11px] text-slate-500">Check-In Streak</p>
+                <p className="text-[11px] text-slate-500">{t.mood.streak}</p>
                 <p className="text-lg font-extrabold text-pastelgreen-700">
                   {analytics?.current_streak_days || 0}d
                 </p>
               </div>
             </div>
 
-            <div className="mt-5 h-64 w-full">
+            <div className="mt-5 h-72 w-full">
               {!isAuthenticated || !analytics || analytics.total_entries === 0 ? (
                 <div className="flex h-full items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 text-center text-xs text-slate-500">
                   {isAuthenticated
@@ -372,7 +376,10 @@ export default function MoodTrackerPage() {
                 </div>
               ) : chartTab === "weekly" ? (
                 <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={analytics.weekly_chart}>
+                  <AreaChart
+                    data={analytics.weekly_chart}
+                    margin={{ top: 10, right: 16, left: 10, bottom: 22 }}
+                  >
                     <defs>
                       <linearGradient id="moodGradient" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#8B5CF6" stopOpacity={0.35} />
@@ -380,8 +387,22 @@ export default function MoodTrackerPage() {
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                    <XAxis dataKey="label" tick={{ fontSize: 11, fill: "#64748B" }} />
-                    <YAxis domain={[1, 5]} tick={{ fontSize: 11, fill: "#64748B" }} />
+                    <XAxis dataKey="label" tick={{ fontSize: 11, fill: "#64748B" }}>
+                      <Label
+                        value={t.mood.xDateLabel}
+                        offset={-14}
+                        position="insideBottom"
+                        style={{ fontSize: 11, fontWeight: 600, fill: "#475569" }}
+                      />
+                    </XAxis>
+                    <YAxis domain={[1, 5]} ticks={[1, 2, 3, 4, 5]} tick={{ fontSize: 11, fill: "#64748B" }}>
+                      <Label
+                        value={t.mood.yScoreLabel}
+                        angle={-90}
+                        position="insideLeft"
+                        style={{ textAnchor: "middle", fontSize: 11, fontWeight: 600, fill: "#475569" }}
+                      />
+                    </YAxis>
                     <Tooltip />
                     <Area
                       type="monotone"
@@ -396,10 +417,27 @@ export default function MoodTrackerPage() {
                 </ResponsiveContainer>
               ) : chartTab === "monthly" ? (
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={analytics.monthly_chart}>
+                  <LineChart
+                    data={analytics.monthly_chart}
+                    margin={{ top: 10, right: 16, left: 10, bottom: 22 }}
+                  >
                     <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                    <XAxis dataKey="label" tick={{ fontSize: 10, fill: "#64748B" }} interval={4} />
-                    <YAxis domain={[1, 5]} tick={{ fontSize: 11, fill: "#64748B" }} />
+                    <XAxis dataKey="label" tick={{ fontSize: 10, fill: "#64748B" }} interval={4}>
+                      <Label
+                        value={t.mood.xDateLabel}
+                        offset={-14}
+                        position="insideBottom"
+                        style={{ fontSize: 11, fontWeight: 600, fill: "#475569" }}
+                      />
+                    </XAxis>
+                    <YAxis domain={[1, 5]} ticks={[1, 2, 3, 4, 5]} tick={{ fontSize: 11, fill: "#64748B" }}>
+                      <Label
+                        value={t.mood.yScoreLabel}
+                        angle={-90}
+                        position="insideLeft"
+                        style={{ textAnchor: "middle", fontSize: 11, fontWeight: 600, fill: "#475569" }}
+                      />
+                    </YAxis>
                     <Tooltip />
                     <Line
                       type="monotone"
@@ -414,21 +452,41 @@ export default function MoodTrackerPage() {
                 </ResponsiveContainer>
               ) : (
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={analytics.mood_distribution}>
+                  <BarChart
+                    data={analytics.mood_distribution}
+                    margin={{ top: 10, right: 16, left: 10, bottom: 22 }}
+                  >
                     <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                    <XAxis dataKey="mood" tick={{ fontSize: 11, fill: "#64748B" }} />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "#64748B" }} />
+                    <XAxis dataKey="mood" tick={{ fontSize: 11, fill: "#64748B" }}>
+                      <Label
+                        value={t.mood.xMoodLabel}
+                        offset={-14}
+                        position="insideBottom"
+                        style={{ fontSize: 11, fontWeight: 600, fill: "#475569" }}
+                      />
+                    </XAxis>
+                    <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "#64748B" }}>
+                      <Label
+                        value={t.mood.yCountLabel}
+                        angle={-90}
+                        position="insideLeft"
+                        style={{ textAnchor: "middle", fontSize: 11, fontWeight: 600, fill: "#475569" }}
+                      />
+                    </YAxis>
                     <Tooltip />
                     <Bar dataKey="count" name="Entries" fill="#8B5CF6" radius={[8, 8, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               )}
             </div>
+            <p className="mt-2 text-center text-[11px] font-medium text-slate-500">
+              {t.mood.scaleLegend}
+            </p>
           </div>
 
           {/* Mood History List */}
           <div className="glass-card p-6">
-            <h3 className="text-base font-bold text-slate-900">Your Private Journal History</h3>
+            <h3 className="text-base font-bold text-slate-900">{t.mood.historyTitle}</h3>
             {entries.length === 0 ? (
               <p className="mt-2 text-xs text-slate-500">
                 No journal entries saved yet.

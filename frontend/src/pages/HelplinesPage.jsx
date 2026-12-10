@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { api } from "../lib/api";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 import EmergencyBanner from "../components/EmergencyBanner";
 import { useNavigate } from "react-router-dom";
 
@@ -81,6 +82,7 @@ const VERIFIED_FALLBACK_HELPLINES = [
 
 export default function HelplinesPage() {
   const { isAuthenticated, isFavorite, toggleFavorite } = useAuth();
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   const [helplines, setHelplines] = useState([]);
@@ -149,14 +151,13 @@ export default function HelplinesPage() {
       <div className="space-y-2">
         <div className="inline-flex items-center gap-2 rounded-full bg-calmblue-100 px-3 py-1 text-xs font-semibold text-calmblue-700">
           <ShieldCheck className="h-3.5 w-3.5" />
-          <span>Verified Indian Support Directory • Publicly Accessible</span>
+          <span>{t.helplines.badge}</span>
         </div>
         <h1 className="text-3xl font-extrabold text-slate-900">
-          Mental Health Helpline Directory
+          {t.helplines.title}
         </h1>
         <p className="max-w-2xl text-sm text-slate-600">
-          Every listing shows its verified official source and last verification date. No account
-          is needed to search or call any helpline.
+          {t.helplines.subtitle}
         </p>
       </div>
 
@@ -171,7 +172,7 @@ export default function HelplinesPage() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by helpline name, number, student, women, crisis..."
+              placeholder={t.helplines.searchPlaceholder}
               className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-800 focus:border-lavender-400 focus:outline-none focus:ring-2 focus:ring-lavender-100"
             />
           </div>
@@ -185,7 +186,7 @@ export default function HelplinesPage() {
             >
               {locationOptions.map((loc) => (
                 <option key={loc} value={loc}>
-                  {loc === "All" ? "All Locations (India)" : loc}
+                  {loc === "All" ? t.helplines.allLocations : loc}
                 </option>
               ))}
             </select>
@@ -200,7 +201,7 @@ export default function HelplinesPage() {
             >
               {CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
-                  {cat === "All" ? "All Support Categories" : cat}
+                  {cat === "All" ? t.helplines.allCategories : t.helplines.categories[cat] || cat}
                 </option>
               ))}
             </select>
@@ -219,7 +220,7 @@ export default function HelplinesPage() {
                   : "bg-slate-100 text-slate-600 hover:bg-lavender-100 hover:text-lavender-700"
               }`}
             >
-              {cat}
+              {t.helplines.categories[cat] || cat}
             </button>
           ))}
         </div>
@@ -304,7 +305,7 @@ export default function HelplinesPage() {
                       className="btn-primary py-2 text-xs"
                     >
                       <PhoneCall className="h-3.5 w-3.5" />
-                      Call {item.phone_primary}
+                      {t.helplines.callPrefix} {item.phone_primary}
                     </a>
 
                     {item.phone_secondary && (

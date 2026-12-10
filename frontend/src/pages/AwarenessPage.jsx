@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { api } from "../lib/api";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 import { useNavigate } from "react-router-dom";
 
 function TopicIllustration({ kind }) {
@@ -29,7 +30,7 @@ function TopicIllustration({ kind }) {
   }[kind] || ["#EDE9FE", "#7C3AED", "#BAE6FD"];
 
   return (
-    <svg viewBox="0 0 120 72" className="h-16 w-28 shrink-0 rounded-xl" aria-hidden="true">
+    <svg viewBox="0 0 120 72" className="h-full w-full" aria-hidden="true">
       <rect width="120" height="72" rx="14" fill={palette[0]} />
       <circle cx="88" cy="24" r="18" fill={palette[2]} opacity="0.7" />
       <circle cx="38" cy="42" r="22" fill={palette[1]} opacity="0.2" />
@@ -45,8 +46,31 @@ function TopicIllustration({ kind }) {
   );
 }
 
+function TopicBannerImage({ slug, title, kind, className = "h-40 w-full" }) {
+  const [imgFailed, setImgFailed] = useState(false);
+  if (imgFailed || !slug) {
+    return (
+      <div className={`${className} overflow-hidden rounded-xl`}>
+        <TopicIllustration kind={kind} />
+      </div>
+    );
+  }
+  return (
+    <div className={`${className} overflow-hidden rounded-xl bg-lavender-50`}>
+      <img
+        src={`/images/awareness/${slug}.jpg`}
+        alt={title}
+        loading="lazy"
+        onError={() => setImgFailed(true)}
+        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+    </div>
+  );
+}
+
 export default function AwarenessPage() {
   const { isAuthenticated, isFavorite, toggleFavorite } = useAuth();
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   const [articles, setArticles] = useState([]);
@@ -97,14 +121,13 @@ export default function AwarenessPage() {
       <div className="space-y-2">
         <div className="inline-flex items-center gap-2 rounded-full bg-pastelgreen-100 px-3 py-1 text-xs font-semibold text-pastelgreen-700">
           <BookOpen className="h-3.5 w-3.5" />
-          <span>Educational Guides • Non-Diagnostic Information</span>
+          <span>{t.awareness.badge}</span>
         </div>
         <h1 className="text-3xl font-extrabold text-slate-900">
-          Mental Health Awareness Library
+          {t.awareness.title}
         </h1>
         <p className="max-w-2xl text-sm text-slate-600">
-          Simple, compassionate explanations covering everyday emotional challenges, common signs,
-          practical coping strategies, and when to reach out for professional support.
+          {t.awareness.subtitle}
         </p>
       </div>
 
@@ -112,9 +135,7 @@ export default function AwarenessPage() {
       <div className="flex items-start gap-3 rounded-2xl border border-calmblue-200 bg-calmblue-50/80 p-4 text-xs text-slate-700">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-calmblue-700" />
         <p>
-          <strong>Educational Notice:</strong> These articles are written for general awareness and
-          understanding. They do not diagnose mental health conditions or replace individualized advice
-          from a qualified doctor, clinical psychologist, or counsellor.
+          <strong>{t.awareness.disclaimerTitle}</strong> {t.awareness.disclaimerBody}
         </p>
       </div>
 
@@ -126,7 +147,7 @@ export default function AwarenessPage() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search topics like anxiety, overthinking, bullying, academic pressure..."
+            placeholder={t.awareness.searchPlaceholder}
             className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-800 focus:border-lavender-400 focus:outline-none focus:ring-2 focus:ring-lavender-100"
           />
         </div>
@@ -159,23 +180,31 @@ export default function AwarenessPage() {
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((art) => {
             const saved = isFavorite("article", art.id);
+            const localizedTopic = t.awareness.topics?.[art.slug];
+            const displayTitle = localizedTopic?.title || art.title;
+            const displaySummary = localizedTopic?.summary || art.summary;
             return (
               <article
                 key={art.id}
                 onClick={() => setActiveArticle(art)}
-                className="glass-card group flex cursor-pointer flex-col justify-between p-5 hover:-translate-y-1 hover:border-lavender-300 hover:shadow-md"
+                className="glass-card group flex cursor-pointer flex-col justify-between p-4 hover:-translate-y-1 hover:border-lavender-300 hover:shadow-md"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <TopicIllustration kind={art.illustration_key} />
+                  <div className="relative">
+                    <TopicBannerImage
+                      slug={art.slug}
+                      title={displayTitle}
+                      kind={art.illustration_key}
+                      className="h-44 w-full"
+                    />
                     <button
                       type="button"
                       onClick={(e) => handleSave(e, art.id)}
                       aria-label={saved ? "Remove bookmark" : "Bookmark article"}
-                      className={`rounded-xl p-2 transition ${
+                      className={`absolute right-2.5 top-2.5 rounded-xl p-2 shadow-sm backdrop-blur-sm transition ${
                         saved
-                          ? "bg-lavender-100 text-lavender-700"
-                          : "text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                          ? "bg-lavender-100/95 text-lavender-700"
+                          : "bg-white/85 text-slate-500 hover:bg-white hover:text-slate-800"
                       }`}
                     >
                       <Bookmark className="h-4 w-4" fill={saved ? "currentColor" : "none"} />
@@ -185,13 +214,13 @@ export default function AwarenessPage() {
                     {art.category}
                   </span>
                   <h2 className="mt-2 text-lg font-bold text-slate-900 group-hover:text-lavender-700">
-                    {art.title}
+                    {displayTitle}
                   </h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{art.summary}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{displaySummary}</p>
                 </div>
 
                 <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-lavender-700">
-                  <span>Read Full Guide</span>
+                  <span>{t.awareness.readFull}</span>
                   <span>→</span>
                 </div>
               </article>
@@ -208,36 +237,40 @@ export default function AwarenessPage() {
           aria-modal="true"
         >
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-lavender-100 bg-white p-6 shadow-2xl sm:p-8">
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <TopicIllustration kind={activeArticle.illustration_key} />
-                <div>
-                  <span className="rounded-full bg-lavender-100 px-2.5 py-0.5 text-[11px] font-semibold text-lavender-700">
-                    {activeArticle.category}
-                  </span>
-                  <h2 className="mt-1 text-2xl font-extrabold text-slate-900">
-                    {activeArticle.title}
-                  </h2>
-                </div>
-              </div>
+            <div className="relative mb-5">
+              <TopicBannerImage
+                slug={activeArticle.slug}
+                title={t.awareness.topics?.[activeArticle.slug]?.title || activeArticle.title}
+                kind={activeArticle.illustration_key}
+                className="h-48 w-full sm:h-56"
+              />
               <button
                 type="button"
                 onClick={() => setActiveArticle(null)}
-                className="rounded-xl p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                className="absolute right-3 top-3 rounded-xl bg-white/90 p-2 text-slate-500 shadow-sm hover:bg-white hover:text-slate-800"
                 aria-label="Close article"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="mt-6 space-y-5 text-sm leading-relaxed text-slate-700">
+            <div>
+              <span className="rounded-full bg-lavender-100 px-2.5 py-0.5 text-[11px] font-semibold text-lavender-700">
+                {activeArticle.category}
+              </span>
+              <h2 className="mt-1.5 text-2xl font-extrabold text-slate-900">
+                {t.awareness.topics?.[activeArticle.slug]?.title || activeArticle.title}
+              </h2>
+            </div>
+
+            <div className="mt-5 space-y-5 text-sm leading-relaxed text-slate-700">
               <section className="rounded-2xl bg-lavender-50/70 p-4">
-                <h3 className="font-bold text-slate-900">Simple Explanation</h3>
+                <h3 className="font-bold text-slate-900">{t.awareness.simpleExplanation}</h3>
                 <p className="mt-1.5">{activeArticle.simple_explanation}</p>
               </section>
 
               <section>
-                <h3 className="font-bold text-slate-900">Common Signs</h3>
+                <h3 className="font-bold text-slate-900">{t.awareness.commonSigns}</h3>
                 <ul className="mt-2 list-disc space-y-1.5 pl-5">
                   {(activeArticle.common_signs || []).map((sign, i) => (
                     <li key={i}>{sign}</li>
@@ -248,7 +281,7 @@ export default function AwarenessPage() {
               <section className="rounded-2xl bg-pastelgreen-50/70 p-4">
                 <h3 className="flex items-center gap-1.5 font-bold text-pastelgreen-700">
                   <Sparkles className="h-4 w-4" />
-                  Healthy Coping Strategies
+                  {t.awareness.copingStrategies}
                 </h3>
                 <ul className="mt-2 list-disc space-y-1.5 pl-5 text-slate-700">
                   {(activeArticle.coping_strategies || []).map((tip, i) => (
@@ -260,14 +293,14 @@ export default function AwarenessPage() {
               <section className="rounded-2xl border border-calmblue-200 bg-calmblue-50/70 p-4">
                 <h3 className="flex items-center gap-1.5 font-bold text-calmblue-700">
                   <HeartHandshake className="h-4 w-4" />
-                  When to Seek Professional Help
+                  {t.awareness.whenToSeekHelp}
                 </h3>
                 <p className="mt-1.5">{activeArticle.when_to_seek_help}</p>
               </section>
 
               {activeArticle.useful_resources?.length > 0 && (
                 <section>
-                  <h3 className="font-bold text-slate-900">Useful Official Resources</h3>
+                  <h3 className="font-bold text-slate-900">{t.awareness.usefulResources}</h3>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {activeArticle.useful_resources.map((res, idx) => (
                       <a
@@ -292,7 +325,7 @@ export default function AwarenessPage() {
                 onClick={() => setActiveArticle(null)}
                 className="btn-primary text-xs"
               >
-                Done Reading
+                {t.awareness.doneReading}
               </button>
             </div>
           </div>

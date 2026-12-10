@@ -13,6 +13,7 @@ import {
 import { api } from "../lib/api";
 import { useAudio } from "../context/AudioContext";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 
 const MUSIC_CATEGORIES = [
   "All",
@@ -113,6 +114,7 @@ const SLEEP_OPTIONS = [0, 5, 10, 15, 30, 60];
 
 export default function MusicPage() {
   const { isAuthenticated, isFavorite, toggleFavorite } = useAuth();
+  const { t } = useLanguage();
   const {
     currentTrack,
     isPlaying,
@@ -199,14 +201,13 @@ export default function MusicPage() {
       <div className="space-y-2">
         <div className="inline-flex items-center gap-2 rounded-full bg-lavender-100 px-3 py-1 text-xs font-semibold text-lavender-700">
           <Music2 className="h-3.5 w-3.5" />
-          <span>Royalty-Free Calming Soundscapes</span>
+          <span>{t.music.badge}</span>
         </div>
         <h1 className="text-3xl font-extrabold text-slate-900">
-          Music for Mental Wellness
+          {t.music.title}
         </h1>
         <p className="max-w-2xl text-sm text-slate-600">
-          Listen to gentle instrumental, piano, rain, ocean, and sleep audio loops designed to
-          support relaxation and mindfulness. Audio loops seamlessly and supports a built-in sleep timer.
+          {t.music.subtitle}
         </p>
       </div>
 
@@ -261,7 +262,7 @@ export default function MusicPage() {
                   className="btn-primary px-6 py-2.5"
                 >
                   {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                  <span>{isPlaying ? "Pause" : "Play"}</span>
+                  <span>{isPlaying ? t.music.pause : t.music.play}</span>
                 </button>
                 <button
                   type="button"
@@ -325,7 +326,7 @@ export default function MusicPage() {
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="inline-flex items-center gap-1 font-semibold text-slate-600">
                   <Clock className="h-3.5 w-3.5 text-calmblue-600" />
-                  Sleep Timer:
+                  {t.music.sleepTimer}
                 </span>
                 {SLEEP_OPTIONS.map((mins) => (
                   <button
@@ -338,7 +339,7 @@ export default function MusicPage() {
                         : "bg-white text-slate-600 hover:bg-calmblue-50"
                     }`}
                   >
-                    {mins === 0 ? "Off" : `${mins}m`}
+                    {mins === 0 ? t.music.off : `${mins}m`}
                   </button>
                 ))}
               </div>
@@ -366,7 +367,7 @@ export default function MusicPage() {
                   : "bg-white text-slate-600 hover:bg-lavender-100"
               }`}
             >
-              {cat}
+              {t.music.categories[cat] || cat}
             </button>
           ))}
         </div>
@@ -381,7 +382,7 @@ export default function MusicPage() {
           }`}
         >
           <Heart className="h-3.5 w-3.5" fill={onlyFavorites ? "currentColor" : "none"} />
-          Favourites Only
+          {t.music.favouritesOnly}
         </button>
       </div>
 
@@ -453,12 +454,12 @@ export default function MusicPage() {
                     {active && isPlaying ? (
                       <>
                         <Pause className="h-3.5 w-3.5" />
-                        Playing
+                        {t.music.playing}
                       </>
                     ) : (
                       <>
                         <Play className="h-3.5 w-3.5" />
-                        Play
+                        {t.music.play}
                       </>
                     )}
                   </button>
