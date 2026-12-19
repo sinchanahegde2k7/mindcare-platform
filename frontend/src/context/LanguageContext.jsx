@@ -97,6 +97,14 @@ export const TRANSLATIONS = {
       stepsTitle: "Step-by-Step Guidance",
       recentTitle: "Recent Completed Sessions",
       markComplete: "Mark Session Complete",
+      videoBadge: "Curated Public & Official Video Guides",
+      videoTitle: "Guided Breathing & Gentle Yoga Videos",
+      videoSubtitle:
+        "Prefer following along with a real instructor? Watch short, beginner-friendly breathing and yoga sessions right inside MINDCARE.",
+      videoComfortNote: "Move gently within your comfort zone and stop immediately if you feel dizzy or strained.",
+      watchOnYoutube: "Watch on YouTube",
+      watchVideo: "Watch Video Guide",
+      hideVideo: "Hide Video",
       phaseMap: {
         "Inhale Slowly": "Inhale Slowly",
         "Hold Softly": "Hold Softly",
@@ -344,6 +352,14 @@ export const TRANSLATIONS = {
       stepsTitle: "ಹಂತ-ಹಂತದ ಮಾರ್ಗದರ್ಶನ",
       recentTitle: "ಇತ್ತೀಚಿನ ಪೂರ್ಣಗೊಂಡ ಅಭ್ಯಾಸಗಳು",
       markComplete: "ಪೂರ್ಣಗೊಂಡಿದೆ ಎಂದು ಗುರುತಿಸಿ",
+      videoBadge: "ಅಧಿಕೃತ ಮತ್ತು ಸಾರ್ವಜನಿಕ ವೀಡಿಯೊ ಮಾರ್ಗದರ್ಶಿಗಳು",
+      videoTitle: "ಮಾರ್ಗದರ್ಶಿತ ಉಸಿರಾಟ ಮತ್ತು ಸರಳ ಯೋಗ ವೀಡಿಯೊಗಳು",
+      videoSubtitle:
+        "ಬೋಧಕರೊಂದಿಗೆ ಅಭ್ಯಾಸ ಮಾಡಲು ಬಯಸುತ್ತೀರಾ? MINDCARE ಒಳಗೇ ಸಣ್ಣ ಉಸಿರಾಟ ಮತ್ತು ಯೋಗ ವೀಡಿಯೊಗಳನ್ನು ವೀಕ್ಷಿಸಿ.",
+      videoComfortNote: "ನಿಮ್ಮ ಆರಾಮದ ಮಿತಿಯೊಳಗೆ ಅಭ್ಯಾಸ ಮಾಡಿ; ತಲೆತಿರುಗುವಿಕೆ ಅಥವಾ ನೋವು ಅನಿಸಿದರೆ ತಕ್ಷಣ ನಿಲ್ಲಿಸಿ.",
+      watchOnYoutube: "YouTube ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ",
+      watchVideo: "ವೀಡಿಯೊ ನೋಡಿ",
+      hideVideo: "ವೀಡಿಯೊ ಮುಚ್ಚಿ",
       phaseMap: {
         "Inhale Slowly": "ನಿಧಾನವಾಗಿ ಉಸಿರು ಒಳಗೆ ತೆಗೆದುಕೊಳ್ಳಿ",
         "Hold Softly": "ಮೃದುವಾಗಿ ಹಿಡಿದಿಡಿ",

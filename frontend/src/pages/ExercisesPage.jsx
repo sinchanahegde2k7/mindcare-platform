@@ -1,13 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CheckCircle2,
+  ExternalLink,
   Pause,
   Play,
   RotateCcw,
   Sparkles,
+  Video,
   Volume2,
   VolumeX,
   Wind,
+  X,
 } from "lucide-react";
 import { api } from "../lib/api";
 import { useAuth } from "../context/AuthContext";
@@ -149,6 +152,75 @@ const EXERCISES = [
   },
 ];
 
+const GUIDED_VIDEOS = [
+  {
+    id: "mdniy-pranayama",
+    videoId: "N4gpVWjFG64",
+    title: "Deep Breathing & Nadi Shodhana Pranayama",
+    titleKn: "ಆಳವಾದ ಉಸಿರಾಟ ಮತ್ತು ನಾಡಿ ಶೋಧನ ಪ್ರಾಣಾಯಾಮ",
+    channel: "Morarji Desai National Institute of Yoga (MDNIY)",
+    category: "Breathing",
+    duration: "2 min",
+    description:
+      "Official Government of India (AYUSH) guided demonstration on gentle deep breathing and alternate-nostril pranayama.",
+  },
+  {
+    id: "nhs-breathing",
+    videoId: "IYTZwBzjNC0",
+    title: "Steps for Stress — Guided Breathing Exercise",
+    titleKn: "ಒತ್ತಡ ನಿವಾರಣೆಗೆ ಮಾರ್ಗದರ್ಶಿತ ಉಸಿರಾಟ",
+    channel: "NHS inform",
+    category: "Breathing",
+    duration: "3 min",
+    description:
+      "Clear, step-by-step clinical breathing routine to settle a racing heart and ease everyday stress.",
+  },
+  {
+    id: "sunnybrook-box",
+    videoId: "tEmt1Znux58",
+    title: "Box Breathing Relaxation Technique",
+    titleKn: "ಬಾಕ್ಸ್ ಬ್ರೀದಿಂಗ್ ವಿಶ್ರಾಂತಿ ತಂತ್ರ",
+    channel: "Sunnybrook Hospital",
+    category: "Breathing",
+    duration: "4 min",
+    description:
+      "Hospital-guided four-count square breathing to calm anxiety and restore steady focus.",
+  },
+  {
+    id: "yoga-quick-fix",
+    videoId: "jOfshreyu4w",
+    title: "Quick Stress Fix — 5-Minute Gentle Yoga",
+    titleKn: "ತ್ವರಿತ ಒತ್ತಡ ನಿವಾರಣೆ — 5 ನಿಮಿಷದ ಯೋಗ",
+    channel: "Yoga With Adriene",
+    category: "Gentle Yoga",
+    duration: "5 min",
+    description:
+      "Short beginner-friendly yoga sequence combining calm breathwork and gentle posture release.",
+  },
+  {
+    id: "yoga-standing-reset",
+    videoId: "LOmgwJhVDEg",
+    title: "Standing Yoga Stretch — 10-Minute Full Body Reset",
+    titleKn: "ನಿಂತು ಮಾಡುವ ಯೋಗ — 10 ನಿಮಿಷದ ದೇಹ ವಿಶ್ರಾಂತಿ",
+    channel: "Yoga With Adriene",
+    category: "Gentle Yoga",
+    duration: "10 min",
+    description:
+      "No mat required—gentle standing stretches ideal after studying or sitting at a desk.",
+  },
+  {
+    id: "yoga-stress-buster",
+    videoId: "x18YTw4xaKk",
+    title: "Stress Buster — 10-Minute Yoga for Stress Relief",
+    titleKn: "ಒತ್ತಡ ನಿವಾರಕ — 10 ನಿಮಿಷದ ಸರಳ ಯೋಗ",
+    channel: "Yoga With Adriene",
+    category: "Gentle Yoga",
+    duration: "10 min",
+    description:
+      "Beginner-paced mindful movement designed to unwind neck, shoulder, and mental tension.",
+  },
+];
+
 function playSoftChime() {
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -173,9 +245,12 @@ function playSoftChime() {
 export default function ExercisesPage() {
   const { isAuthenticated } = useAuth();
   const { currentTrack, playTrack, stopAudio, isPlaying } = useAudio();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const isKn = lang === "kn";
 
   const [selectedId, setSelectedId] = useState(EXERCISES[0].id);
+  const [videoCategory, setVideoCategory] = useState("All");
+  const [activeVideo, setActiveVideo] = useState(null);
   const selectedExercise = useMemo(
     () => EXERCISES.find((e) => e.id === selectedId) || EXERCISES[0],
     [selectedId]
@@ -551,6 +626,149 @@ export default function ExercisesPage() {
           </div>
         </div>
       </div>
+
+      {/* Guided Video & Yoga Library */}
+      <section aria-labelledby="guided-videos-heading" className="space-y-5 pt-4">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full bg-pastelgreen-100 px-3 py-1 text-xs font-semibold text-pastelgreen-700">
+              <Video className="h-3.5 w-3.5" />
+              <span>{t.exercises.videoBadge}</span>
+            </div>
+            <h2 id="guided-videos-heading" className="mt-2 text-2xl font-bold text-slate-900">
+              {t.exercises.videoTitle}
+            </h2>
+            <p className="mt-1 max-w-2xl text-sm text-slate-600">
+              {t.exercises.videoSubtitle}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {["All", "Breathing", "Gentle Yoga"].map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setVideoCategory(cat)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                  videoCategory === cat
+                    ? "bg-lavender-600 text-white"
+                    : "bg-white text-slate-600 hover:bg-lavender-100"
+                }`}
+              >
+                {cat === "All"
+                  ? isKn
+                    ? "ಎಲ್ಲಾ"
+                    : "All"
+                  : cat === "Breathing"
+                  ? isKn
+                    ? "ಉಸಿರಾಟ"
+                    : "Breathing"
+                  : isKn
+                  ? "ಸರಳ ಯೋಗ"
+                  : "Gentle Yoga"}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Embedded Privacy-Enhanced Video Player */}
+        {activeVideo && (
+          <div className="glass-card overflow-hidden border-lavender-200 p-5 sm:p-6">
+            <div className="mb-4 flex items-start justify-between gap-3">
+              <div>
+                <span className="rounded-full bg-lavender-100 px-2.5 py-0.5 text-[11px] font-semibold text-lavender-700">
+                  {activeVideo.channel} • {activeVideo.duration}
+                </span>
+                <h3 className="mt-1.5 text-lg font-bold text-slate-900">
+                  {isKn ? activeVideo.titleKn : activeVideo.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveVideo(null)}
+                aria-label="Close video player"
+                className="rounded-xl p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="aspect-video w-full overflow-hidden rounded-2xl bg-slate-900">
+              <iframe
+                key={activeVideo.videoId}
+                src={`https://www.youtube-nocookie.com/embed/${activeVideo.videoId}?rel=0`}
+                title={activeVideo.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="h-full w-full border-0"
+              />
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+              <span>{t.exercises.videoComfortNote}</span>
+              <a
+                href={`https://www.youtube.com/watch?v=${activeVideo.videoId}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-calmblue-700 hover:underline"
+              >
+                {t.exercises.watchOnYoutube}
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        )}
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {GUIDED_VIDEOS.filter(
+            (v) => videoCategory === "All" || v.category === videoCategory
+          ).map((vid) => {
+            const isSelected = activeVideo?.id === vid.id;
+            return (
+              <article
+                key={vid.id}
+                className={`glass-card flex flex-col justify-between p-5 ${
+                  isSelected ? "border-lavender-400 ring-2 ring-lavender-200" : ""
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-calmblue-50 px-2.5 py-0.5 text-[11px] font-semibold text-calmblue-700">
+                      {vid.category}
+                    </span>
+                    <span className="text-[11px] font-medium text-slate-500">{vid.duration}</span>
+                  </div>
+                  <h3 className="mt-3 text-base font-bold text-slate-900">
+                    {isKn ? vid.titleKn : vid.title}
+                  </h3>
+                  <p className="mt-1 text-xs font-medium text-lavender-700">{vid.channel}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600">{vid.description}</p>
+                </div>
+
+                <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                  <button
+                    type="button"
+                    onClick={() => setActiveVideo(isSelected ? null : vid)}
+                    className="btn-primary py-2 text-xs"
+                  >
+                    <Play className="h-3.5 w-3.5" />
+                    {isSelected ? t.exercises.hideVideo : t.exercises.watchVideo}
+                  </button>
+                  <a
+                    href={`https://www.youtube.com/watch?v=${vid.videoId}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                  >
+                    YouTube
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 }
