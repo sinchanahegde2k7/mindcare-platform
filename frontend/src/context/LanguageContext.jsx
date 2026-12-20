@@ -1,4 +1,5 @@
 import { createContext, useContext, useState } from "react";
+import { AWARENESS_TOPICS_KN } from "../data/awarenessKn";
 
 const LanguageContext = createContext(null);
 
@@ -13,6 +14,7 @@ export const TRANSLATIONS = {
       music: "Music",
       mood: "Mood Tracker",
       selfCheck: "Self-Check",
+      overwhelmedBtn: "Overwhelmed?",
       crisisHelp: "Crisis Help: 14416",
       signIn: "Sign In",
       dashboard: "Dashboard",
@@ -247,6 +249,15 @@ export const TRANSLATIONS = {
       seeResults: "See My Suggestions",
       privacyNote: "Your answers stay private on your device and are never shared or used for diagnosis.",
     },
+    grounding: {
+      badge: "Instant Grounding Mode",
+      title: "Feeling Overwhelmed Right Now?",
+      subtitle: "Take one slow breath with this calm circle. Nothing else is required right now.",
+      inhale: "Inhale Slowly",
+      exhale: "Exhale Gently",
+      stepsHeading: "5-4-3-2-1 Gentle Grounding",
+      humanNote: "If things feel unsafe or too heavy, trained human support is available 24/7.",
+    },
     footer: {
       tagline: "Your Mind Matters. Your Feelings Matter.",
       about:
@@ -268,6 +279,7 @@ export const TRANSLATIONS = {
       music: "ಸಂಗೀತ",
       mood: "ಮನಸ್ಥಿತಿ ಟ್ರ್ಯಾಕರ್",
       selfCheck: "ಸ್ವಯಂ-ಪರಿಶೀಲನೆ",
+      overwhelmedBtn: "ಆತಂಕವಾಗುತ್ತಿದೆಯೇ?",
       crisisHelp: "ತುರ್ತು ಸಹಾಯ: 14416",
       signIn: "ಲಾಗಿನ್",
       dashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
@@ -422,52 +434,7 @@ export const TRANSLATIONS = {
       copingStrategies: "ಆರೋಗ್ಯಕರ ನಿಭಾಯಿಸುವ ವಿಧಾನಗಳು",
       whenToSeekHelp: "ವೃತ್ತಿಪರ ಸಹಾಯ ಯಾವಾಗ ಪಡೆಯಬೇಕು",
       usefulResources: "ಉಪಯುಕ್ತ ಅಧಿಕೃತ ಸಂಪನ್ಮೂಲಗಳು",
-      topics: {
-        "understanding-mental-health": {
-          title: "ಮಾನಸಿಕ ಆರೋಗ್ಯವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದು",
-          summary: "ದೈನಂದಿನ ಜೀವನದಲ್ಲಿ ಮಾನಸಿಕ ಆರೋಗ್ಯ ಎಂದರೇನು ಮತ್ತು ದೈಹಿಕ ಆರೋಗ್ಯದಂತೆ ಅದನ್ನು ಕಾಪಾಡುವುದು ಏಕೆ ಮುಖ್ಯ.",
-        },
-        "anxiety-and-stress": {
-          title: "ಆತಂಕ ಮತ್ತು ಒತ್ತಡ",
-          summary: "ನಮ್ಮ ನರವ್ಯೂಹವು ಒತ್ತಡದಲ್ಲಿ ಏಕೆ ವೇಗಗೊಳ್ಳುತ್ತದೆ ಮತ್ತು ಮನಸ್ಸು-ದೇಹವನ್ನು ಶಾಂತಗೊಳಿಸುವ ಸರಳ ವಿಧಾನಗಳು.",
-        },
-        "depression-awareness": {
-          title: "ಖಿನ್ನತೆಯ ಕುರಿತು ಅರಿವು",
-          summary: "ದೀರ್ಘಕಾಲದ ಮನೋವೇದನೆಯನ್ನು ಗುರುತಿಸುವುದು, ಸಂಕೋಚವನ್ನು ದೂರಮಾಡುವುದು ಮತ್ತು ಚೇತರಿಕೆಯ ದಾರಿಗಳು.",
-        },
-        overthinking: {
-          title: "ಅತಿಯಾದ ಆಲೋಚನೆ (Overthinking)",
-          summary: "ಮನಸ್ಸು ಒಂದೇ ವಿಷಯವನ್ನು ಮತ್ತೆ ಮತ್ತೆ ಯಾಕೆ ಯೋಚಿಸುತ್ತದೆ ಮತ್ತು ಅದರಿಂದ ಹೊರಬರುವ ವಿಧಾನ.",
-        },
-        loneliness: {
-          title: "ಒಂಟಿತನ",
-          summary: "ಜನರ ನಡುವೆಯೂ ಕಾಡುವ ಭಾವನಾತ್ಮಕ ದೂರವನ್ನು ಅರ್ಥಮಾಡಿಕೊಂಡು ಆರೋಗ್ಯಕರ ಸಂಪರ್ಕಗಳನ್ನು ಬೆಳೆಸುವುದು.",
-        },
-        "academic-pressure": {
-          title: "ಶೈಕ್ಷಣಿಕ ಒತ್ತಡ",
-          summary: "ಪರೀಕ್ಷೆಗಳು, ನಿರೀಕ್ಷೆಗಳು ಮತ್ತು ಹೋಲಿಕೆಗಳ ನಡುವೆ ಅಂಕಗಳಿಗಿಂತ ನಿಮ್ಮ ಮೌಲ್ಯವನ್ನು ರಕ್ಷಿಸಿಕೊಳ್ಳುವುದು.",
-        },
-        "relationship-stress": {
-          title: "ಸಂಬಂಧಗಳ ಒತ್ತಡ",
-          summary: "ಕುಟುಂಬ, ಸ್ನೇಹ ಮತ್ತು ಸಂಬಂಧಗಳಲ್ಲಿ ತಪ್ಪು ತಿಳುವಳಿಕೆ, ಗಡಿಗಳು ಮತ್ತು ಭಾವನಾತ್ಮಕ ಸುರಕ್ಷತೆಯನ್ನು ನಿಭಾಯಿಸುವುದು.",
-        },
-        bullying: {
-          title: "ಬುಲ್ಲಿಯಿಂಗ್ (ಕಿರುಕುಳ)",
-          summary: "ಆಫ್‌ಲೈನ್ ಮತ್ತು ಆನ್‌ಲೈನ್ ಕಿರುಕುಳವನ್ನು ಗುರುತಿಸುವುದು, ಸುರಕ್ಷತೆ ಕಾಯ್ದುಕೊಳ್ಳುವುದು ಮತ್ತು ಸಹಾಯ ಪಡೆಯುವುದು.",
-        },
-        "emotional-well-being": {
-          title: "ಭಾವನಾತ್ಮಕ ಯೋಗಕ್ಷೇಮ",
-          summary: "ಭಾವನೆಗಳನ್ನು ಗುರುತಿಸುವುದು, ಮಾನಸಿಕ ಸ್ಥಿತಿಸ್ಥಾಪಕತ್ವ ಮತ್ತು ಉತ್ತಮ ದೈನಂದಿನ ಅಭ್ಯಾಸಗಳನ್ನು ಬೆಳೆಸುವುದು.",
-        },
-        "self-confidence": {
-          title: "ಆತ್ಮವಿಶ್ವಾಸ",
-          summary: "ಕಠಿಣ ಸ್ವಯಂ-ಟೀಕೆಯನ್ನು ಬಿಟ್ಟು ಸ್ಥಿರವಾದ ಆತ್ಮಗೌರವ ಮತ್ತು ನಂಬಿಕೆಯನ್ನು ಬೆಳೆಸಿಕೊಳ್ಳುವುದು.",
-        },
-        "importance-of-professional-help": {
-          title: "ವೃತ್ತಿಪರ ಸಹಾಯದ ಮಹತ್ವ",
-          summary: "ಸಲಹೆಗಾರರು ಮತ್ತು ಮನೋವೈದ್ಯರು ಹೇಗೆ ಸಹಾಯ ಮಾಡುತ್ತಾರೆ ಮತ್ತು ಭಯವಿಲ್ಲದೆ ಮೊದಲ ಹೆಜ್ಜೆ ಇಡುವುದು ಹೇಗೆ.",
-        },
-      },
+      topics: AWARENESS_TOPICS_KN,
     },
     music: {
       badge: "ರಾಯಲ್ಟಿ-ರಹಿತ ಶಾಂತಗೊಳಿಸುವ ಧ್ವನಿಗಳು",
@@ -546,6 +513,15 @@ export const TRANSLATIONS = {
       next: "ಮುಂದಿನ ಭಾಗ",
       seeResults: "ನನ್ನ ಸಲಹೆಗಳನ್ನು ನೋಡಿ",
       privacyNote: "ನಿಮ್ಮ ಉತ್ತರಗಳು ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಖಾಸಗಿಯಾಗಿರುತ್ತವೆ ಮತ್ತು ಯಾರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಲಾಗುವುದಿಲ್ಲ.",
+    },
+    grounding: {
+      badge: "ತಕ್ಷಣದ ಶಾಂತಿ ವಿಧಾನ",
+      title: "ಈಗ ನಿಮಗೆ ತುಂಬಾ ಒತ್ತಡ ಅಥವಾ ಗಾಬರಿ ಅನಿಸುತ್ತಿದೆಯೇ?",
+      subtitle: "ಈ ಶಾಂತ ವೃತ್ತದೊಂದಿಗೆ ಒಂದೇ ಒಂದು ನಿಧಾನ ಉಸಿರು ತೆಗೆದುಕೊಳ್ಳಿ. ಸದ್ಯಕ್ಕೆ ಬೇರೆ ಏನೂ ಮಾಡಬೇಕಿಲ್ಲ.",
+      inhale: "ನಿಧಾನವಾಗಿ ಉಸಿರು ಒಳಗೆ",
+      exhale: "ಮೃದುವಾಗಿ ಉಸಿರು ಬಿಡಿ",
+      stepsHeading: "5-4-3-2-1 ಸೌಮ್ಯ ಗ್ರೌಂಡಿಂಗ್",
+      humanNote: "ನೀವು ಅಸುರಕ್ಷಿತ ಅಥವಾ ತೀವ್ರ ಭಾರ ಅನುಭವಿಸಿದರೆ 24/7 ಮಾನವ ಸಹಾಯವಾಣಿ ಲಭ್ಯವಿದೆ.",
     },
     footer: {
       tagline: "ನಿಮ್ಮ ಮನಸ್ಸು ಮುಖ್ಯ. ನಿಮ್ಮ ಭಾವನೆಗಳು ಮುಖ್ಯ.",

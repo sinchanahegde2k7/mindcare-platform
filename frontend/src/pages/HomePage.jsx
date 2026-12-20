@@ -46,7 +46,7 @@ const CARD_META = [
   },
 ];
 
-export default function HomePage() {
+export default function HomePage({ onOpenGrounding }) {
   const { t } = useLanguage();
 
   return (
@@ -89,6 +89,16 @@ export default function HomePage() {
                   <PhoneCall className="h-4 w-4 text-calmblue-700" />
                   {t.home.ctaHelplines}
                 </Link>
+                {onOpenGrounding && (
+                  <button
+                    type="button"
+                    onClick={onOpenGrounding}
+                    className="inline-flex items-center gap-2 rounded-xl border border-calmblue-200 bg-calmblue-50 px-4 py-2.5 text-sm font-semibold text-calmblue-700 transition hover:bg-calmblue-100"
+                  >
+                    <Wind className="h-4 w-4" />
+                    {t.grounding.title}
+                  </button>
+                )}
               </div>
             </div>
 

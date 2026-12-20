@@ -211,7 +211,7 @@ export default function AwarenessPage() {
                     </button>
                   </div>
                   <span className="mt-3 inline-block rounded-full bg-lavender-50 px-2.5 py-0.5 text-[11px] font-semibold text-lavender-700">
-                    {art.category}
+                    {localizedTopic?.category || art.category}
                   </span>
                   <h2 className="mt-2 text-lg font-bold text-slate-900 group-hover:text-lavender-700">
                     {displayTitle}
@@ -230,17 +230,26 @@ export default function AwarenessPage() {
       )}
 
       {/* Article Reader Modal */}
-      {activeArticle && (
+      {activeArticle && (() => {
+        const activeLocalized = t.awareness.topics?.[activeArticle.slug];
+        const modalTitle = activeLocalized?.title || activeArticle.title;
+        const modalCategory = activeLocalized?.category || activeArticle.category;
+        const modalExplanation = activeLocalized?.simple_explanation || activeArticle.simple_explanation;
+        const modalSigns = activeLocalized?.common_signs || activeArticle.common_signs || [];
+        const modalStrategies = activeLocalized?.coping_strategies || activeArticle.coping_strategies || [];
+        const modalHelp = activeLocalized?.when_to_seek_help || activeArticle.when_to_seek_help;
+
+        return (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
         >
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-lavender-100 bg-white p-6 shadow-2xl sm:p-8">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-lavender-100 bg-white p-6 shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:p-8">
             <div className="relative mb-5">
               <TopicBannerImage
                 slug={activeArticle.slug}
-                title={t.awareness.topics?.[activeArticle.slug]?.title || activeArticle.title}
+                title={modalTitle}
                 kind={activeArticle.illustration_key}
                 className="h-48 w-full sm:h-56"
               />
@@ -256,23 +265,23 @@ export default function AwarenessPage() {
 
             <div>
               <span className="rounded-full bg-lavender-100 px-2.5 py-0.5 text-[11px] font-semibold text-lavender-700">
-                {activeArticle.category}
+                {modalCategory}
               </span>
               <h2 className="mt-1.5 text-2xl font-extrabold text-slate-900">
-                {t.awareness.topics?.[activeArticle.slug]?.title || activeArticle.title}
+                {modalTitle}
               </h2>
             </div>
 
             <div className="mt-5 space-y-5 text-sm leading-relaxed text-slate-700">
               <section className="rounded-2xl bg-lavender-50/70 p-4">
                 <h3 className="font-bold text-slate-900">{t.awareness.simpleExplanation}</h3>
-                <p className="mt-1.5">{activeArticle.simple_explanation}</p>
+                <p className="mt-1.5">{modalExplanation}</p>
               </section>
 
               <section>
                 <h3 className="font-bold text-slate-900">{t.awareness.commonSigns}</h3>
                 <ul className="mt-2 list-disc space-y-1.5 pl-5">
-                  {(activeArticle.common_signs || []).map((sign, i) => (
+                  {modalSigns.map((sign, i) => (
                     <li key={i}>{sign}</li>
                   ))}
                 </ul>
@@ -284,7 +293,7 @@ export default function AwarenessPage() {
                   {t.awareness.copingStrategies}
                 </h3>
                 <ul className="mt-2 list-disc space-y-1.5 pl-5 text-slate-700">
-                  {(activeArticle.coping_strategies || []).map((tip, i) => (
+                  {modalStrategies.map((tip, i) => (
                     <li key={i}>{tip}</li>
                   ))}
                 </ul>
@@ -295,7 +304,7 @@ export default function AwarenessPage() {
                   <HeartHandshake className="h-4 w-4" />
                   {t.awareness.whenToSeekHelp}
                 </h3>
-                <p className="mt-1.5">{activeArticle.when_to_seek_help}</p>
+                <p className="mt-1.5">{modalHelp}</p>
               </section>
 
               {activeArticle.useful_resources?.length > 0 && (
@@ -330,7 +339,8 @@ export default function AwarenessPage() {
             </div>
           </div>
         </div>
-      )}
+        );
+      })()}
     </div>
   );
 }

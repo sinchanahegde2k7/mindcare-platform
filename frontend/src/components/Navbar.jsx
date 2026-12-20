@@ -6,19 +6,24 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Moon,
   PhoneCall,
   ShieldCheck,
   Sparkles,
+  Sun,
   User,
+  Wind,
   X,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
+import { useTheme } from "../context/ThemeContext";
 
-export default function Navbar({ onOpenEmergency }) {
+export default function Navbar({ onOpenEmergency, onOpenGrounding }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { isAuthenticated, isAdmin, user, signOut } = useAuth();
   const { lang, toggleLanguage, t } = useLanguage();
+  const { isEvening, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   const navLinks = [
@@ -76,6 +81,16 @@ export default function Navbar({ onOpenEmergency }) {
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
+            onClick={toggleTheme}
+            title={isEvening ? "Switch to Day Light" : "Switch to Evening Calm (Low-Light)"}
+            aria-label={isEvening ? "Switch to Day Light" : "Switch to Evening Calm mode"}
+            className="rounded-xl border border-slate-200 bg-white p-1.5 text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-amber-300 dark:hover:bg-slate-700"
+          >
+            {isEvening ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+
+          <button
+            type="button"
             onClick={toggleLanguage}
             title="Switch language between English and Kannada"
             aria-label="Switch language between English and Kannada"
@@ -83,6 +98,15 @@ export default function Navbar({ onOpenEmergency }) {
           >
             <Globe className="h-3.5 w-3.5" />
             <span>{lang === "en" ? "ಕನ್ನಡ" : "EN"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenGrounding}
+            className="hidden items-center gap-1 rounded-xl border border-calmblue-200 bg-calmblue-50 px-2.5 py-1.5 text-xs font-semibold text-calmblue-700 transition hover:bg-calmblue-100 sm:inline-flex"
+          >
+            <Wind className="h-3.5 w-3.5" />
+            <span>{t.nav.overwhelmedBtn}</span>
           </button>
 
           <button

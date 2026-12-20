@@ -26,6 +26,7 @@ import {
 import { api } from "../lib/api";
 import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
+import { useTheme } from "../context/ThemeContext";
 import EmergencyBanner from "../components/EmergencyBanner";
 
 const MOODS = [
@@ -42,6 +43,13 @@ const MOODS = [
 export default function MoodTrackerPage() {
   const { isAuthenticated } = useAuth();
   const { t } = useLanguage();
+  const { isEvening } = useTheme();
+  const axisTickColor = isEvening ? "#94A3B8" : "#64748B";
+  const axisLabelColor = isEvening ? "#CBD5E1" : "#475569";
+  const gridColor = isEvening ? "#334155" : "#E2E8F0";
+  const tooltipStyle = isEvening
+    ? { backgroundColor: "#0F172A", borderColor: "#334155", color: "#F1F5F9", borderRadius: "12px" }
+    : { borderRadius: "12px" };
 
   const [selectedMood, setSelectedMood] = useState("Relaxed");
   const [intensity, setIntensity] = useState(3);
@@ -386,24 +394,24 @@ export default function MoodTrackerPage() {
                         <stop offset="95%" stopColor="#0EA5E9" stopOpacity={0.05} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                    <XAxis dataKey="label" tick={{ fontSize: 11, fill: "#64748B" }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
+                    <XAxis dataKey="label" tick={{ fontSize: 11, fill: axisTickColor }}>
                       <Label
                         value={t.mood.xDateLabel}
                         offset={-14}
                         position="insideBottom"
-                        style={{ fontSize: 11, fontWeight: 600, fill: "#475569" }}
+                        style={{ fontSize: 11, fontWeight: 600, fill: axisLabelColor }}
                       />
                     </XAxis>
-                    <YAxis domain={[1, 5]} ticks={[1, 2, 3, 4, 5]} tick={{ fontSize: 11, fill: "#64748B" }}>
+                    <YAxis domain={[1, 5]} ticks={[1, 2, 3, 4, 5]} tick={{ fontSize: 11, fill: axisTickColor }}>
                       <Label
                         value={t.mood.yScoreLabel}
                         angle={-90}
                         position="insideLeft"
-                        style={{ textAnchor: "middle", fontSize: 11, fontWeight: 600, fill: "#475569" }}
+                        style={{ textAnchor: "middle", fontSize: 11, fontWeight: 600, fill: axisLabelColor }}
                       />
                     </YAxis>
-                    <Tooltip />
+                    <Tooltip contentStyle={tooltipStyle} />
                     <Area
                       type="monotone"
                       dataKey="wellbeing_score"
@@ -421,24 +429,24 @@ export default function MoodTrackerPage() {
                     data={analytics.monthly_chart}
                     margin={{ top: 10, right: 16, left: 10, bottom: 22 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                    <XAxis dataKey="label" tick={{ fontSize: 10, fill: "#64748B" }} interval={4}>
+                    <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
+                    <XAxis dataKey="label" tick={{ fontSize: 10, fill: axisTickColor }} interval={4}>
                       <Label
                         value={t.mood.xDateLabel}
                         offset={-14}
                         position="insideBottom"
-                        style={{ fontSize: 11, fontWeight: 600, fill: "#475569" }}
+                        style={{ fontSize: 11, fontWeight: 600, fill: axisLabelColor }}
                       />
                     </XAxis>
-                    <YAxis domain={[1, 5]} ticks={[1, 2, 3, 4, 5]} tick={{ fontSize: 11, fill: "#64748B" }}>
+                    <YAxis domain={[1, 5]} ticks={[1, 2, 3, 4, 5]} tick={{ fontSize: 11, fill: axisTickColor }}>
                       <Label
                         value={t.mood.yScoreLabel}
                         angle={-90}
                         position="insideLeft"
-                        style={{ textAnchor: "middle", fontSize: 11, fontWeight: 600, fill: "#475569" }}
+                        style={{ textAnchor: "middle", fontSize: 11, fontWeight: 600, fill: axisLabelColor }}
                       />
                     </YAxis>
-                    <Tooltip />
+                    <Tooltip contentStyle={tooltipStyle} />
                     <Line
                       type="monotone"
                       dataKey="wellbeing_score"
@@ -456,24 +464,24 @@ export default function MoodTrackerPage() {
                     data={analytics.mood_distribution}
                     margin={{ top: 10, right: 16, left: 10, bottom: 22 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                    <XAxis dataKey="mood" tick={{ fontSize: 11, fill: "#64748B" }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
+                    <XAxis dataKey="mood" tick={{ fontSize: 11, fill: axisTickColor }}>
                       <Label
                         value={t.mood.xMoodLabel}
                         offset={-14}
                         position="insideBottom"
-                        style={{ fontSize: 11, fontWeight: 600, fill: "#475569" }}
+                        style={{ fontSize: 11, fontWeight: 600, fill: axisLabelColor }}
                       />
                     </XAxis>
-                    <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "#64748B" }}>
+                    <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: axisTickColor }}>
                       <Label
                         value={t.mood.yCountLabel}
                         angle={-90}
                         position="insideLeft"
-                        style={{ textAnchor: "middle", fontSize: 11, fontWeight: 600, fill: "#475569" }}
+                        style={{ textAnchor: "middle", fontSize: 11, fontWeight: 600, fill: axisLabelColor }}
                       />
                     </YAxis>
-                    <Tooltip />
+                    <Tooltip contentStyle={tooltipStyle} />
                     <Bar dataKey="count" name="Entries" fill="#8B5CF6" radius={[8, 8, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
